@@ -194,7 +194,7 @@ export function Explorer() {
                   className="link-arrow text-base"
                 >
                   {copied ? <Check size={16} aria-hidden /> : <Link2 size={16} aria-hidden />}
-                  {copied ? "Link copied" : `Copy link to the ${role.title.toLowerCase()} view`}
+                  {copied ? "Link copied" : `Copy link to the ${role.title} view`}
                 </button>
               )}
             </motion.div>
