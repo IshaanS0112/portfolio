@@ -1,26 +1,245 @@
+/* ==========================================================================
+   Graphite theme — Tailwind v4 + shadcn/ui tokens
+   Drop into app/globals.css (Next.js) or src/index.css (Vite), replacing the
+   :root / .dark / @theme inline blocks shadcn generated. Graphite is dark-only.
+
+   NAMING GOTCHA: in shadcn, `--primary` is the brand color and `--accent` is
+   the SUBTLE hover background. Our design-system "accent" (lime) maps to
+   shadcn `--primary`. Don't put lime in shadcn `--accent` or every hovered
+   menu item turns lime.
+
+   Fonts: load Geist + Geist Mono (next/font/google, or the <link> below) and
+   expose them as --font-geist / --font-geist-mono.
+   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+   ========================================================================== */
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --radius: 1.125rem; /* 10px cards; controls use radius-md = 6px */
+
+  /* surfaces */
+  --background: #000000;
+  --foreground: #F5F5F7;
+  --card: #161617;
+  --card-foreground: #F5F5F7;
+  --popover: #1D1D1F;
+  --popover-foreground: #F5F5F7;
+
+  /* brand accent (design-system "accent") */
+  --primary: #2997FF;
+  --primary-foreground: #FFFFFF;
+
+  /* neutrals */
+  --secondary: #1D1D1F;
+  --secondary-foreground: #F5F5F7;
+  --muted: #1D1D1F;
+  --muted-foreground: #A1A1A6;
+  --accent: #1D1D1F;            /* shadcn hover bg, NOT brand */
+  --accent-foreground: #F5F5F7;
+
+  /* status */
+  --destructive: #F87171;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --info: #60A5FA;
+
+  /* lines & focus */
+  --border: #2C2C2E;
+  --border-strong: #424245;
+  --input: #424245;
+  --ring: #2997FF;
+
+  /* extras from the design system */
+  --surface-2: #1D1D1F;
+  --text-subtle: #6E6E73;
+  --brand-tint: rgba(41, 151, 255, 0.14);
+
+  /* charts (series order) */
+  --chart-1: #C6F432;
+  --chart-2: #60A5FA;
+  --chart-3: #FBBF24;
+  --chart-4: #F2805A;
+  --chart-5: #3CC8B4;
+  --chart-6: #8A919C;
+
+  /* sidebar */
+  --sidebar: #111317;
+  --sidebar-foreground: #E8EAED;
+  --sidebar-primary: #C6F432;
+  --sidebar-primary-foreground: #0A0B0D;
+  --sidebar-accent: rgba(198, 244, 50, 0.12);
+  --sidebar-accent-foreground: #E8EAED;
+  --sidebar-border: #23262D;
+  --sidebar-ring: #C6F432;
 }
 
 @theme inline {
+  --font-sans: var(--font-geist, "Geist"), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist, "Geist"), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono, "Geist Mono"), ui-monospace, SFMono-Regular, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface-2: var(--surface-2);
+  --color-subtle: var(--text-subtle);
+  --color-brand-tint: var(--brand-tint);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: var(--radius);
+  --radius-xl: 28px;
+
+  --ease-out-quint: cubic-bezier(0.2, 0, 0, 1);
+
+  /* named values so components never need arbitrary [..] classes */
+  --text-2xs: 11px;          /* text-2xs: labels, badges only */
+  --tracking-label: 0.08em;  /* tracking-label */
+  --tracking-display: -0.02em; /* tracking-display */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    letter-spacing: -0.011em;
+  }
+  h1, h2, h3 { @apply font-display tracking-display; }
+  .num, td[data-num], [data-numeric] { font-variant-numeric: tabular-nums; @apply font-mono; }
+  /* Section label with accent tick — the Graphite signature detail */
+  .label-tick {
+    @apply font-mono text-2xs uppercase tracking-label text-muted-foreground inline-flex items-center gap-2;
+  }
+  .label-tick::before { content: ""; width: 2px; height: 10px; background: var(--primary); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- portfolio additions (tokens only) ---------- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+::selection { background: var(--primary); color: var(--primary-foreground); }
+
+/* faint dot grid: hero + empty states only */
+.dot-grid {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
+
+/* cursor spotlight on card borders; --mx/--my set from JS */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: "";
+  position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background: radial-gradient(240px circle at var(--mx, -500px) var(--my, -500px), var(--primary), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 180ms var(--ease-out-quint);
+  pointer-events: none; z-index: 1;
+}
+.spotlight:hover::before { opacity: 0.55; }
+
+.keycap {
+  @apply font-mono text-2xs text-muted-foreground inline-flex items-center justify-center rounded-sm border border-border-strong bg-surface-2 px-1.5 h-5 min-w-5;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 600ms var(--ease-out-quint) both; }
+
+/* ---------- liveliness layer ---------- */
+/* role lens swaps the accent; set from JS on <html> */
+:root { --accent-rgb: 198 244 50; }
+
+/* paint-order hides the overlapping contours variable fonts draw inside letters */
+.text-outline {
+  color: var(--background);
+  -webkit-text-stroke: 3px var(--muted-foreground);
+  paint-order: stroke fill;
+}
+.name-letter { display: inline-block; animation: letter-in 700ms var(--ease-out-quint) both; transition: color 240ms var(--ease-out-quint), -webkit-text-stroke-color 240ms; }
+.name-letter:hover { color: var(--c, var(--primary)); -webkit-text-stroke-color: var(--c, var(--primary)); transform: translateY(-4px); }
+@keyframes letter-in { from { opacity: 0; transform: translateY(40%) rotate(4deg); } to { opacity: 1; transform: none; } }
+
+.caret::after { content: "▍"; margin-left: 2px; color: var(--c, var(--primary)); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 999px; border: 1px solid var(--success);
+  animation: pulse 2s var(--ease-out-quint) infinite;
+}
+@keyframes pulse { from { opacity: 0.8; transform: scale(0.6); } to { opacity: 0; transform: scale(1.8); } }
+
+/* infinite skills marquee */
+.marquee { mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-reverse .marquee-track { animation-direction: reverse; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* card tilt; --rx/--ry set from JS */
+.tilt { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 240ms var(--ease-out-quint); will-change: transform; }
+
+.section-num {
+  font-family: var(--font-mono); font-size: 72px; line-height: 1; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1px var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  .tilt { transform: none; }
+}
+
+/* ---------- v3: Apple-style layer ---------- */
+.headline-xl { font-size: clamp(48px, 9vw, 120px); line-height: 1; letter-spacing: -0.045em; font-weight: 700; }
+.headline-lg { font-size: clamp(36px, 6vw, 80px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; }
+.eyebrow { font-size: 17px; font-weight: 600; color: var(--muted-foreground); letter-spacing: -0.01em; }
+.section-light { background: #F5F5F7; color: #1D1D1F; } /* lint-ok: Apple light band */
+.section-light .text-muted-foreground { color: #6E6E73; } /* lint-ok */
+.section-light .border-border { border-color: #D2D2D7; } /* lint-ok */
+.section-light .bg-card { background: #FFFFFF; } /* lint-ok */
+.btn-pill { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 22px; border-radius: 980px; font-size: 17px; font-weight: 500; transition: background-color 180ms var(--ease-out-quint), transform 120ms; }
+.btn-pill:active { transform: scale(0.98); }
+.link-arrow { color: var(--primary); font-size: 17px; display: inline-flex; align-items: center; gap: 4px; }
+.link-arrow:hover { text-decoration: underline; }
+
+.eq-bar { height: 100%; transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
+@keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .eq-bar { animation: none; transform: scaleY(0.6); } }
