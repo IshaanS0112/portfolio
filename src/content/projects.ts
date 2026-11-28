@@ -455,7 +455,8 @@ export const projects: Project[] = [
   },
 ];
 
-projects.push({
+// TACO sits right after VIGIL so it is visible early in the "All" rail
+projects.splice(1, 0, {
   slug: "taco",
   name: "TACO",
   domain: "Biomedical IoT",
@@ -490,7 +491,7 @@ projects.push({
   honesty:
     "A bench prototype on a tube rig: no patients and no clinical data. PARI weights and thresholds are reasoned design choices, not fitted, and the dashboard's demo mode is synthetic and labelled as such.",
   images: [{ src: "/work/taco/pari.svg", alt: "Diagram: four sensors weighted into the PARI risk index on an ESP32, mapped to green, yellow and red tiers" }],
-  featured: false,
+  featured: true,
 });
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
