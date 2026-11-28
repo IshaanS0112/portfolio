@@ -466,7 +466,7 @@ projects.push({
   claim: "Early warning for tracheostomy tube blockage: four sensors fused into one risk index on an ESP32, for an ICMR-funded project.",
   summary:
     "Tracheostomy tube blockage is usually caught late, when the patient's oxygen is already falling. TACO (Tracheostomy Airway Care Observer) watches three independent physical signals and fuses them into a Predictive Airway Risk Index (PARI) with green, yellow and red alert tiers, streamed to a Python dashboard.",
-  stack: ["ESP32", "Arduino C++", "ADS1115", "I²C / UART", "Python", "matplotlib"],
+  stack: ["ESP32", "Arduino C++", "MPXV7002DP", "ADS1115", "I²C / UART", "Python"],
   metrics: [
     { value: "4", label: "sensing channels fused into PARI" },
     { value: "3", label: "alert tiers: green, yellow, red" },
@@ -476,11 +476,11 @@ projects.push({
   highlights: [
     {
       title: "Signals that fail independently",
-      body: "Airflow pressure, infrared tube-wall temperature, and humidity plus CO₂. A cough spikes pressure but doesn't flatten the thermal rhythm, and humidity below 70% flags crusting before any obstruction exists.",
+      body: "Airflow pressure from an MPXV7002DP differential sensor, infrared tube-wall temperature, and humidity plus CO₂. A cough spikes pressure but doesn't flatten the thermal rhythm, and humidity below 70% flags crusting before any obstruction exists.",
     },
     {
       title: "Embedded details that bite",
-      body: "Two VL53L0X sensors share one I²C address, so one is held in reset while the other is readdressed at boot. The 5 V CO₂ sensor talks to the 3.3 V ESP32 through a level shifter, and each sensor has an up/down flag so a dead one drops out of PARI.",
+      body: "The MPXV7002DP idles at 2.5 V and swings up on exhale and down on inhale, flattening when the tube blocks. It is read through a 16-bit ADS1115 instead of the ESP32's noisy 12-bit ADC. The 5 V CO₂ sensor talks to the 3.3 V ESP32 through a level shifter, and every sensor has an up/down flag so a dead one drops out of PARI.",
     },
     {
       title: "Weighted risk index",
@@ -488,7 +488,7 @@ projects.push({
     },
   ],
   honesty:
-    "A bench prototype on a balloon-and-tube rig: no patients and no clinical data. PARI weights and thresholds are reasoned design choices, not fitted, and the dashboard's demo mode is synthetic and labelled as such.",
+    "A bench prototype on a tube rig: no patients and no clinical data. PARI weights and thresholds are reasoned design choices, not fitted, and the dashboard's demo mode is synthetic and labelled as such.",
   images: [{ src: "/work/taco/pari.svg", alt: "Diagram: four sensors weighted into the PARI risk index on an ESP32, mapped to green, yellow and red tiers" }],
   featured: false,
 });

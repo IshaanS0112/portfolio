@@ -7,7 +7,7 @@
     <g transform="translate(80 240)">
       <rect width="400" height="110" rx="22" fill="#1D1D1F" stroke="#2C2C2E"/>
       <text x="28" y="48" fill="#F5F5F7" font-weight="600">Airflow / pressure</text>
-      <text x="28" y="84" fill="#A1A1A6" font-size="19">FSR + ToF on ADS1115 (16-bit)</text>
+      <text x="28" y="84" fill="#A1A1A6" font-size="19">MPXV7002DP via ADS1115 (16-bit)</text>
       <text x="372" y="62" text-anchor="end" fill="#2997FF" font-weight="700" font-size="30">0.35</text>
     </g>
     <g transform="translate(80 370)">
