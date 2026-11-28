@@ -40,7 +40,7 @@ export const roles: Role[] = [
     title: "ML engineer",
     pitch: "Models measured on real data, with baselines, error bars and the failure cases written down.",
     skills: ["YOLO", "ByteTrack", "OpenCV", "scikit-learn", "CUDA", "NumPy", "pandas", "BigQuery", "statsmodels"],
-    order: ["vigil", "opsforge-nexus", "astrasynth", "funnelscope", "hpc-vision", "tradearenax"],
+    order: ["vigil", "opsforge-nexus", "astrasynth", "funnelscope", "taco", "hpc-vision", "tradearenax"],
   },
   {
     id: "pm",
@@ -50,7 +50,7 @@ export const roles: Role[] = [
     title: "Product / project manager",
     pitch: "Start from the user problem, size it, decide with data, then ship it with a team.",
     skills: ["Funnel analysis", "RICE", "A/B test design", "SQL / BigQuery", "Decision records", "Roadmaps", "Team leadership"],
-    order: ["funnelscope", "vigil", "strategysphere", "autodeployx", "opsforge-nexus"],
+    order: ["funnelscope", "vigil", "strategysphere", "autodeployx", "opsforge-nexus", "taco"],
   },
   {
     id: "cloud",

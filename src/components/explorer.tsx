@@ -102,9 +102,11 @@ function Detail({ p, role, onClose }: { p: Project; role?: Role; onClose: () => 
             <Link href={`/work/${p.slug}`} className="btn-pill bg-primary text-primary-foreground hover:bg-primary/90">
               Full case study <ArrowRight size={16} aria-hidden />
             </Link>
-            <a href={p.repo} target="_blank" rel="noreferrer" className="btn-pill bg-surface-2 text-foreground hover:bg-border">
-              <GitHubIcon /> Source <ArrowUpRight size={14} aria-hidden />
-            </a>
+            {p.repo && (
+              <a href={p.repo} target="_blank" rel="noreferrer" className="btn-pill bg-surface-2 text-foreground hover:bg-border">
+                <GitHubIcon /> Source <ArrowUpRight size={14} aria-hidden />
+              </a>
+            )}
           </div>
         </div>
       </motion.div>
@@ -180,7 +182,7 @@ export function Explorer() {
           </div>
           <AnimatePresence mode="wait">
             <motion.div key={role?.id ?? "all"} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <p className="text-lg text-muted-foreground">{role ? role.pitch : "Eleven projects. Each one states what it measured and what broke. Tap a card to open it."}</p>
+              <p className="text-lg text-muted-foreground">{role ? role.pitch : "Twelve projects. Each one states what it measured and what broke. Tap a card to open it."}</p>
               {role && (
                 <button
                   type="button"

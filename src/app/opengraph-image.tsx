@@ -20,7 +20,7 @@ export default function OG() {
         </div>
         <div style={{ display: "flex", gap: 48, color: C.muted, fontSize: 24 }}>
           <span style={{ display: "flex", gap: 10 }}><span style={{ color: C.text }}>2,500+</span><span>tests</span></span>
-          <span style={{ display: "flex", gap: 10 }}><span style={{ color: C.text }}>11</span><span>projects, every number measured</span></span>
+          <span style={{ display: "flex", gap: 10 }}><span style={{ color: C.text }}>12</span><span>projects, every number measured</span></span>
           
         </div>
       </div>

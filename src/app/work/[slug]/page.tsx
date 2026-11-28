@@ -51,9 +51,11 @@ async function ProjectView({ params }: Pick<PageProps<"/work/[slug]">, "params">
         <h1 className="headline-lg mt-2">{p.name}</h1>
         <p className="mt-4 max-w-3xl text-balance text-lg leading-relaxed text-muted-foreground sm:text-xl">{p.claim}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={p.repo} target="_blank" rel="noreferrer" className={`${btn} bg-primary text-primary-foreground hover:bg-primary/90`}>
-            <GitHubIcon /> Source on GitHub
-          </a>
+          {p.repo && (
+            <a href={p.repo} target="_blank" rel="noreferrer" className={`${btn} bg-primary text-primary-foreground hover:bg-primary/90`}>
+              <GitHubIcon /> Source on GitHub
+            </a>
+          )}
           {p.live && (
             <a href={p.live} target="_blank" rel="noreferrer" className={`${btn} border border-border-strong bg-surface-2 text-foreground hover:border-subtle`}>
               Live report <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden />

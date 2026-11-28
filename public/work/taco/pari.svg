@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="1440" height="900" fill="#161617"/>
+  <text x="80" y="110" fill="#A1A1A6" font-size="26" font-weight="600">TACO · how PARI is built</text>
+  <text x="80" y="160" fill="#F5F5F7" font-size="44" font-weight="700" letter-spacing="-1">Four signals. One risk index. Three tiers.</text>
+
+  <g font-size="24">
+    <g transform="translate(80 240)">
+      <rect width="400" height="110" rx="22" fill="#1D1D1F" stroke="#2C2C2E"/>
+      <text x="28" y="48" fill="#F5F5F7" font-weight="600">Airflow / pressure</text>
+      <text x="28" y="84" fill="#A1A1A6" font-size="19">FSR + ToF on ADS1115 (16-bit)</text>
+      <text x="372" y="62" text-anchor="end" fill="#2997FF" font-weight="700" font-size="30">0.35</text>
+    </g>
+    <g transform="translate(80 370)">
+      <rect width="400" height="110" rx="22" fill="#1D1D1F" stroke="#2C2C2E"/>
+      <text x="28" y="48" fill="#F5F5F7" font-weight="600">Infrared thermal</text>
+      <text x="28" y="84" fill="#A1A1A6" font-size="19">MLX90614 tube-wall temperature</text>
+      <text x="372" y="62" text-anchor="end" fill="#2997FF" font-weight="700" font-size="30">0.25</text>
+    </g>
+    <g transform="translate(80 500)">
+      <rect width="400" height="110" rx="22" fill="#1D1D1F" stroke="#2C2C2E"/>
+      <text x="28" y="48" fill="#F5F5F7" font-weight="600">CO₂ (NDIR)</text>
+      <text x="28" y="84" fill="#A1A1A6" font-size="19">MH-Z19B trend via UART</text>
+      <text x="372" y="62" text-anchor="end" fill="#2997FF" font-weight="700" font-size="30">0.25</text>
+    </g>
+    <g transform="translate(80 630)">
+      <rect width="400" height="110" rx="22" fill="#1D1D1F" stroke="#2C2C2E"/>
+      <text x="28" y="48" fill="#F5F5F7" font-weight="600">Humidity</text>
+      <text x="28" y="84" fill="#A1A1A6" font-size="19">DHT22, &lt; 70% RH = crusting risk</text>
+      <text x="372" y="62" text-anchor="end" fill="#2997FF" font-weight="700" font-size="30">0.15</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#424245" stroke-width="3">
+    <path d="M480 295 C 560 295, 560 490, 640 490"/>
+    <path d="M480 425 C 560 425, 560 490, 640 490"/>
+    <path d="M480 555 C 560 555, 560 490, 640 490"/>
+    <path d="M480 685 C 560 685, 560 490, 640 490"/>
+    <path d="M920 490 L 1000 490"/>
+  </g>
+
+  <g transform="translate(640 360)">
+    <rect width="280" height="260" rx="28" fill="#000" stroke="#2997FF" stroke-width="2"/>
+    <text x="140" y="70" text-anchor="middle" fill="#A1A1A6" font-size="20" font-weight="600">ESP32</text>
+    <text x="140" y="150" text-anchor="middle" fill="#F5F5F7" font-size="64" font-weight="800" letter-spacing="-2">PARI</text>
+    <text x="140" y="196" text-anchor="middle" fill="#A1A1A6" font-size="18">weighted sum, clamped 0–1</text>
+    <text x="140" y="226" text-anchor="middle" fill="#6E6E73" font-size="16">a failed sensor drops out</text>
+  </g>
+
+  <g transform="translate(1000 330)" font-size="22">
+    <rect width="360" height="90" rx="20" fill="#0F2E1C"/>
+    <circle cx="44" cy="45" r="14" fill="#34C759"/>
+    <text x="76" y="53" fill="#F5F5F7" font-weight="600">Green · PARI &lt; 0.35</text>
+    <rect y="115" width="360" height="90" rx="20" fill="#3A2E08"/>
+    <circle cx="44" cy="160" r="14" fill="#FFCC00"/>
+    <text x="76" y="168" fill="#F5F5F7" font-weight="600">Yellow · 0.35 – 0.65</text>
+    <rect y="230" width="360" height="90" rx="20" fill="#3A1010"/>
+    <circle cx="44" cy="275" r="14" fill="#FF453A"/>
+    <text x="76" y="283" fill="#F5F5F7" font-weight="600">Red · PARI &gt; 0.65</text>
+  </g>
+
+  <text x="80" y="830" fill="#6E6E73" font-size="18">Diagram of the bench prototype. Weights and thresholds are design choices, not fitted to clinical data.</text>
+</svg>
