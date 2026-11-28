@@ -7,7 +7,8 @@ import { GitHubIcon } from "./icons";
 
 const links = [
   { href: "/#work", label: "Work" },
-  { href: "/#experience", label: "Experience" },
+  { href: "/#experience", label: "VIGIL" },
+  { href: "/#taco", label: "TACO" },
   { href: "/#activity", label: "Activity" },
   { href: "/#principles", label: "Approach" },
   { href: "/#contact", label: "Contact" },

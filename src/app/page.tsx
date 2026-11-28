@@ -11,6 +11,8 @@ import { Ago } from "@/components/ago";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { experience, leadership, openSource, principles, site } from "@/content/site";
 import { getRecentRepos } from "@/lib/github";
+import { getProject } from "@/content/projects";
+import Link from "next/link";
 
 const stats = [
   { value: "2,500+", label: "automated tests across eight repositories." },
@@ -22,6 +24,7 @@ const stats = [
 export default async function Home() {
   const repos = await getRecentRepos(6);
   const vigil = experience[0];
+  const taco = getProject("taco")!;
 
   return (
     <>
@@ -83,8 +86,46 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* TACO: its own showcase, on a light band to contrast with VIGIL */}
+      <section id="taco" className="section-light scroll-mt-12">
+        <div className="mx-auto max-w-6xl px-4 pt-28 text-center sm:px-6 md:pt-40">
+          <Reveal>
+            <p className="eyebrow">ICMR-funded · Biomedical IoT</p>
+            <h2 className="headline-lg mx-auto mt-1 max-w-4xl">Catching a blocked airway before the oxygen drops.</h2>
+            <p className="mx-auto mt-6 max-w-2xl text-xl text-muted-foreground">{taco.summary}</p>
+          </Reveal>
+        </div>
+        <div className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
+          <RevealShot src="/work/taco/pari.svg" alt={taco.images[0].alt} />
+        </div>
+        <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+          <dl className="grid grid-cols-2 gap-8 md:grid-cols-4">
+            {taco.metrics.map((m, i) => (
+              <Reveal key={m.label} delay={i * 0.06}>
+                <dd className="tabular-nums text-5xl font-bold tracking-tight">{m.value}</dd>
+                <dt className="mt-2 text-[17px] text-muted-foreground">{m.label}</dt>
+              </Reveal>
+            ))}
+          </dl>
+        </div>
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 md:grid-cols-3 md:py-28">
+          {taco.highlights.map((h, i) => (
+            <Reveal key={h.title} delay={i * 0.08}>
+              <p className="text-2xl font-semibold tracking-tight">{h.title}</p>
+              <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">{h.body}</p>
+            </Reveal>
+          ))}
+          <div className="md:col-span-3">
+            <p className="max-w-3xl text-[15px] text-muted-foreground">{taco.honesty}</p>
+            <Link href="/work/taco" className="link-arrow mt-6">
+              Read the TACO case study <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Toolbox */}
-      <section className="section-light">
+      <section>
         <div className="mx-auto max-w-6xl px-4 pt-28 sm:px-6 md:pt-36">
           <Reveal>
             <p className="eyebrow">The toolbox</p>
@@ -97,7 +138,7 @@ export default async function Home() {
       </section>
 
       {/* Approach */}
-      <section id="principles" className="scroll-mt-12">
+      <section id="principles" className="scroll-mt-12 border-t border-border">
         <div className="mx-auto max-w-6xl px-4 py-28 sm:px-6 md:py-40">
           <Reveal>
             <p className="eyebrow">How I work</p>

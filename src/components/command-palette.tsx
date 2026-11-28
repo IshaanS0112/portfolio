@@ -11,7 +11,8 @@ import { GitHubIcon, LinkedInIcon } from "./icons";
 
 const sections = [
   { id: "work", label: "Work" },
-  { id: "experience", label: "Experience & open source" },
+  { id: "experience", label: "VIGIL capstone" },
+  { id: "taco", label: "TACO airway monitor" },
   { id: "principles", label: "How I work" },
   { id: "activity", label: "Live GitHub activity" },
   { id: "contact", label: "Contact" },
